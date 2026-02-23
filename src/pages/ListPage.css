@@ -1,0 +1,175 @@
+/* Add a background to the whole page */
+.list-page-body {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.list-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.list-header h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.75rem;
+  font-family: 'Fraunces', serif;
+}
+
+.list-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.employee-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #eef2ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.action-buttons{
+    display: flex;
+    gap: 10px;
+}
+
+.action-buttons button {
+  margin-left: 10px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: #eef2ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.action-buttons button:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+}
+
+.action-buttons .logout-btn {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.action-buttons .logout-btn:hover {
+  background-color: #b91c1c;
+  color: white;
+  box-shadow: 0 8px 16px rgba(185, 28, 28, 0.2);
+}
+
+.status-message {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin-top: 5rem;
+  display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status-message.error {
+  color: #dc3545;
+}
+
+.employee-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* --- Card Styles for Each Employee --- */
+.employee-list-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.employee-list-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
+  transform: translateY(-3px);
+}
+
+/* --- Avatar Styles --- */
+.employee-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-right: 1.5rem;
+  flex-shrink: 0; /* Prevents avatar from shrinking */
+}
+
+.employee-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allows this element to take up available space */
+}
+
+.employee-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.employee-position {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.employee-location {
+  font-size: 0.95rem;
+  color: #475569;
+  white-space: nowrap; /* Prevents city name from wrapping */
+  padding-left: 1rem;
+}

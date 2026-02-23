@@ -1,0 +1,243 @@
+.map-page-body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef2f7 0%, #e2e8f0 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.map-page-container {
+  width: 100%;
+  max-width: 1400px;
+  height: 90vh;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.map-header {
+  padding: 20px 30px;
+  background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.map-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+  font-family: 'Fraunces', serif;
+}
+
+.map-header .back-button {
+  padding: 10px 20px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.map-header .back-button:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: translateX(-3px);
+}
+
+.map-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.map-stats span {
+  font-weight: 500;
+}
+
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.city-legend {
+  padding: 20px 30px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.city-legend h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.city-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.city-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.city-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.city-count {
+  font-size: 12px;
+  color: var(--muted);
+  background: #eef2ff;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Popup Styles */
+.map-popup h3 {
+  margin: 0 0 10px 0;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.map-popup p {
+  margin: 0 0 10px 0;
+  color: #475569;
+}
+
+.popup-employee-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+
+.popup-employee-list li {
+  padding: 4px 0;
+  color: #475569;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.popup-employee-list li:last-child {
+  border-bottom: none;
+}
+
+.more-indicator {
+  color: var(--primary) !important;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .map-page-container {
+    height: 95vh;
+  }
+
+  .map-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .map-header h1 {
+    text-align: left;
+    font-size: 22px;
+  }
+
+  .map-stats {
+    justify-content: center;
+  }
+
+  .city-list {
+    grid-template-columns: 1fr;
+  }
+
+  .city-legend {
+    max-height: 150px;
+  }
+}
+
+/* Loading/Error Messages */
+.map-page-body .status-message {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  font-size: 18px;
+  text-align: center;
+}
+
+.map-page-body .status-message.error {
+  color: #dc3545;
+  border: 2px solid #dc3545;
+}
+
+/* Leaflet Overrides */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-tip {
+  background: white;
+}
